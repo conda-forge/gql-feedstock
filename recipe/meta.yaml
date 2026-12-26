@@ -1,6 +1,6 @@
-{% set version = "4.4.0b1" %}
+{% set version = "5.0.0b0" %}
 
-{% set python_min = python_min | default("3.10") %}
+{% set python_min = python_min | default("3.11") %}
 
 {% set PYTHON = PYTHON | default("$PYTHON") %}
 
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/g/gql/gql-{{ version }}.tar.gz
-  sha256: 9021b552f4c2140371187a7d1e4e2dd828e524f1aff6cc7688ca57f020325c0b
+  sha256: a908c054f2ce994cdbd90a7a7d223a9e071c46d5fd3f38ac652c5d99584c626e
 
 build:
   number: 0
@@ -27,8 +27,8 @@ requirements:
     - setuptools
   run:
     - python >={{ python_min }}
-    - graphql-core >=3.3.0a3,<3.4
-    - yarl >=1.6,<2.0
+    - graphql-core >=3.3.2,<3.4
+    - yarl >=1.8.2,<2.0
     - tenacity >=9.1.2,<10.0
     - anyio >=3.0,<5
 
@@ -138,7 +138,7 @@ outputs:
     requirements:
       run:
         - {{ pin_subpackage('gql', exact=True) }}
-        - websockets >=14.2,<17
+        - websockets >=14.2,<18
     test:
       imports:
         - gql
@@ -194,10 +194,9 @@ outputs:
         - aiofiles
         - mock
         - parse
-        - packaging
         - pip
         - pytest
-        - pytest-asyncio >=1.4.0,<1.4.1
+        - pytest-asyncio >=1.5.0,<1.5.1
         - pytest-console-scripts
         - pytest-cov
         - vcrpy
