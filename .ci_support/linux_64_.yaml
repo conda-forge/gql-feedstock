@@ -1,5 +1,5 @@
 channel_sources:
-- conda-forge/label/graphql_core_alpha,conda-forge
+- conda-forge
 channel_targets:
 - conda-forge gql_beta
 docker_image:
